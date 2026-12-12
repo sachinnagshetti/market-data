@@ -1,0 +1,34 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Authors>Ajin Asokan</Authors>
+    <Company>Zerodha Technology Pvt. Ltd.</Company>
+    <PackageId>Tech.Zerodha.KiteConnect</PackageId>
+    <Version>4.3.0</Version>
+    <AssemblyVersion>4.3.0</AssemblyVersion>
+    <FileVersion>4.3.0</FileVersion>
+    <Description>The official .Net client for communicating with Kite Connect API.</Description>
+    <Copyright>Copyright 2024</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/zerodhatech/dotnetkiteconnect</PackageProjectUrl>
+    <PackageIconUrl>https://kite.zerodha.com/static/images/kite-logo.svg</PackageIconUrl>
+    <PackageIcon>icon.png</PackageIcon>
+    <RepositoryUrl>https://github.com/zerodhatech/dotnetkiteconnect</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>zerodha kite connect client library</PackageTags>
+    <PackageReleaseNotes>Release</PackageReleaseNotes>
+
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\icon.png" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CsvTextFieldParser" Version="1.2.1" />
+    <PackageReference Include="EPPlus" Version="8.7.3" />
+  </ItemGroup>
+
+</Project>

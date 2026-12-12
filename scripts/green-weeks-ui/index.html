@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Four green weeks · Dream Alpha</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Dream Alpha saved queries"><span class="brand-mark" aria-hidden="true">DA</span><span>Dream Alpha <span class="brand-context">Research notebook</span></span></a>
+    <span class="local-badge">Local research · Saved data</span>
+  </header>
+  <main>
+    <section class="intro">
+      <div><p class="eyebrow" id="query-name">SAVED QUERY</p><h1>What follows four green weeks?</h1><p class="lead" id="study-introduction">Compare separate future gain and loss bands after four consecutive green weekly candles and a selected past-price condition. <strong>Returns start at the next trading session's opening price after the fourth green weekly candle closes, normally Monday of week five. Gains during the four green weeks are excluded from the plotted returns.</strong></p></div>
+      <a class="secondary-link" href="/">All saved queries</a>
+    </section>
+    <div id="load-state" class="notice" role="status">Loading the saved study…</div>
+    <div id="study" hidden>
+      <section class="study-strip" aria-label="Study scope"><div><span class="label">Signal window</span><strong id="signal-window">—</strong></div><div><span class="label">Saved candles</span><strong id="candle-window">—</strong></div><div><span class="label">Companies with data</span><strong id="company-count">—</strong></div><div><span class="label">Market-cap basis</span><strong>Saved snapshot · INR crore</strong></div></section>
+      <nav class="cap-tabs" aria-label="Market-cap group" id="cap-tabs"></nav>
+      <p id="cap-description" class="section-note"></p>
+      <section class="panel overview" aria-labelledby="overview-heading">
+        <div class="panel-heading"><div><p class="eyebrow">PAST CONDITION AND SEPARATE FUTURE GAIN BANDS</p><h2 id="overview-heading">Separate gain bands: 0–10%, above 10–20%, above 20–30%, above 30–40%, above 40–50% and above 50%</h2><p class="muted" id="overview-horizons">Three separate views: after 3 months, 6 months and 1 year. Every cell shows occurrences, percentage and completed-outcome denominator for one gain band. Select a cell to see its stocks.</p></div><button id="export-targets" class="button">Download this overview CSV</button></div>
+        <div class="overview-controls controls"><input type="hidden" id="overview-mode" value="bands"><label>Gain band to inspect in the three charts below<select id="focus-outcome"></select></label></div>
+        <p id="overview-definition" class="section-note"></p>
+        <aside class="occurrence-note" aria-labelledby="occurrence-counting-heading" id="occurrence-counting-note">
+          <h3 id="occurrence-counting-heading">How occurrences and repeated stocks are counted</h3>
+          <ul>
+            <li><strong>One occurrence means one stock on one qualifying fourth-green-week date.</strong> The tables count occurrences; the unique-company count is shown separately.</li>
+            <li><strong>For fixed past and future periods, bands do not overlap.</strong> An occurrence with sufficient past history belongs to one maximum-fall band. A completed future outcome belongs to one gain or loss band; exactly zero is separate. For example, a 35% future gain appears only in above 30–40%, even if the price passed through lower gains. Pending or missing outcomes are kept separate.</li>
+            <li><strong>The same stock can appear again on another signal date</strong> after a separate qualifying four-green-week streak. Those are different occurrences and may fall into different bands.</li>
+            <li><strong>The same occurrence can reappear in other period views.</strong> Changing the past period or future horizon can change its band. The All companies page also repeats occurrences from the individual cap pages. Do not add counts across these views to obtain unique stocks or unique occurrences.</li>
+          </ul>
+        </aside>
+        <div id="heatmap" class="target-matrices" aria-live="polite"></div>
+        <div class="legend-scale overview-scale"><span>Lower frequency of the stated gain</span><span>Higher frequency of the stated gain</span></div><div class="scale-track overview-scale"></div><p class="section-note" id="evidence-definition">Hatched cells have limited evidence: fewer than 30 completed outcomes or 10 companies. “No outcomes” means no mature returns; it does not mean a 0% success rate. Past-price limit groups overlap.</p>
+        <details class="method-note"><summary>Read the past-price condition and future-price definition</summary><div id="past-method-description"></div><p id="holding-period-description">The 3-, 6- and 12-month holding periods start from the next-session entry after the fourth green candle closes. The separate <strong>Gain during four green weeks</strong> column describes the pattern and is excluded from all future returns.</p></details>
+      </section>
+      <section class="explorer" aria-labelledby="explorer-heading">
+        <div class="section-heading"><div><p class="eyebrow">CHOOSE THE PAST CONDITION</p><h2 id="explorer-heading">How much did stocks gain or lose afterward?</h2></div><div class="controls"><label>Past price-check period<select id="lookback"><option value="3">3 months</option><option value="6">6 months</option><option value="12">1 year</option></select></label><label><span id="past-condition-label">Past-price condition</span><select id="threshold"></select></label><label>Future return bands<select id="return-view"><option value="bands">10% steps, then above 50%</option><option value="detail">5% steps up to 200%</option></select></label></div></div>
+        <div class="selection-summary" id="selection-summary"></div>
+        <p class="section-note">Counts below are stock-and-signal-date occurrences. Bands are exclusive for a fixed pair of periods; a stock may recur on other dates or in other period views. <a href="#occurrence-counting-note">Read the counting notes above.</a></p>
+        <section class="panel return-overview" aria-labelledby="return-table-heading"><div class="panel-heading"><div><h3 id="return-table-heading">Future gains and losses for this condition</h3><p class="muted">Each cell shows the number of occurrences and its share of completed outcomes. Select a count to see the stocks.</p></div><button id="export-return-bands" class="button">Download return-band CSV</button></div><div class="table-wrap"><table class="data-table return-band-table" id="return-band-table"></table></div><p class="section-note" id="return-band-definition">0–10% means more than 0% and up to 10%. Above 10–20% means more than 10% and up to 20%, including fractional returns such as 10.5%; the later bands follow the same rule. Each positive or negative outcome belongs to one magnitude band. Exactly zero is separate. All returns start after the fourth green weekly candle.</p></section>
+        <div class="histogram-legend" id="histogram-legend"><span><i class="swatch gain"></i>Gain after entry</span><span><i class="swatch loss"></i>Loss after entry · absolute size</span><span>Y-axis: number of occurrences · X-axis: future gain or loss band</span></div>
+        <div id="histograms"></div>
+      </section>
+      <section class="panel" id="drill-panel" aria-labelledby="drill-heading" hidden>
+        <div class="panel-heading"><div><p class="eyebrow">OCCURRENCE DETAILS</p><h2 id="drill-heading">Selected return bucket</h2><p id="drill-description" class="muted"></p></div><button id="export-drill" class="button">Download these rows</button></div>
+        <div class="drill-controls"><label>Find a company<input id="drill-search" type="search" placeholder="Symbol or company name"></label><span id="drill-count" class="muted"></span><button id="close-drill" class="button quiet">Close details</button></div>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Company</th><th class="number">Saved cap (₹ crore)</th><th>Fourth green week ended</th><th class="number">Gain during four green weeks</th><th id="past-fall-heading" hidden>Maximum fall during previous period</th><th id="drill-reference-heading">Return starts</th><th class="number" id="drill-window-heading">Entry opening price</th><th id="drill-peak-date-heading">Return measured on</th><th class="number" id="drill-peak-price-heading">Return after entry</th><th class="number" id="drill-gain-heading">Maximum gain reached</th><th class="number" id="drill-downside-heading">Maximum fall from entry</th><th class="number">Maximum close-to-close fall</th></tr></thead><tbody id="drill-rows"></tbody></table></div><div class="pagination"><button id="prev-page" class="button quiet">Previous</button><span id="page-label"></span><button id="next-page" class="button quiet">Next</button></div>
+      </section>
+      <section class="panel" aria-labelledby="stability-heading"><div class="panel-heading"><div><p class="eyebrow">GAIN BAND ACROSS YEARS</p><h2 id="stability-heading">Does the selected gain band recur across years?</h2></div></div><div class="table-wrap"><table class="data-table" id="stability-table"></table></div><details class="secondary-comparison"><summary id="comparison-heading">Secondary comparison: any positive return (&gt;0%), with uncertainty</summary><p class="section-note" id="comparison-description">This older comparison measures any positive return. Its intervals apply only to any positive return; the selected gain band has separate frequencies above. The baseline uses the same dates, cap group, past-price condition and holding period without requiring four green weeks; this is a historical association, not a controlled experiment.</p><div class="table-wrap"><table class="data-table" id="comparison-table"></table></div></details></section>
+      <section class="panel" aria-labelledby="coverage-heading"><div class="panel-heading"><div><p class="eyebrow">SOURCE AND COVERAGE</p><h2 id="coverage-heading">What these numbers include</h2></div><button id="export-cells" class="button">Download summary CSV</button></div><div class="coverage-grid"><div><h3>Interpretation</h3><p>These are historical frequencies, not calibrated predictions. Companies belong to their saved market-cap group, not their group at the historical signal date. The current company universe can introduce survivorship bias.</p><p id="price-basis-description">Ending returns use the downloaded provider-price basis before costs and taxes. Maximum upside and downside are separate path statistics, not assumed exit prices.</p></div><div><h3>Incomplete observations</h3><p>Pending horizons, insufficient lookbacks and missing sessions remain separate. They are excluded from mature-return denominators, never converted to zero or a loss.</p><p>Fewer than 30 mature occurrences or 10 companies is labelled limited evidence. Repeated-stock outcomes and overlapping holding periods are not independent investments.</p></div><div><h3>Saved evidence</h3><div class="source-links"><a href="../query.json" download>Query definitions</a><a href="../manifest.json" download>Source manifest and hashes</a><a href="../companies.json" download>Company and cap attribution</a><a href="../coverage.json" download>Coverage and exclusions</a><a href="../events.csv" download>Occurrence CSV</a><a href="../outcomes.csv" download>Forward outcomes CSV</a><a href="../histograms.csv" download>Histogram counts CSV</a><a href="../findings.md" download>Written findings</a></div></div></div><details><summary>Inspect the saved coverage receipt</summary><pre id="coverage-json"></pre></details></section>
+      <footer><span>Dream Alpha · Local research notebook</span><span id="generated-at"></span></footer>
+    </div>
+  </main>
+</body>
+</html>

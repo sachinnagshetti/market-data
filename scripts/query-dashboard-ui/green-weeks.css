@@ -1,0 +1,7 @@
+@import url('/dashboard/styles.css');
+/* Study-library styling is independent of both the tile page and study outputs. */
+body[data-page="green-weeks"]{--bg:#f7f6f1;--teal:#687344;--teal-dark:#46512f;--ink:#303c2c;--line:#e1e4d7}
+body[data-page="green-weeks"] .brand-mark{background:#46512f}
+body[data-page="green-weeks"] .local-pill{background:#f0f2e6;border-color:#e0e5d2;color:#667146}
+body[data-page="green-weeks"] .local-pill i{background:#8e9d69}
+body[data-page="green-weeks"] .study-card{border-left:4px solid #c1c99b}

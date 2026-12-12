@@ -1,0 +1,58 @@
+1. 4 week green candle Strategy
+
+
+next 6 months
+
+Key takeaway: When a stock hasn't risen more than 10% from its 6-month low and not more than 20% 
+from its 1-year low before showing 4 consecutive green weeks, there's a 46.9% chance it gains 10%+ in 
+the next 6 months. Almost half the filtered entries saw 10-50% gains, with the bulk (28.3%) showing 
+modest 0-5% gains. Zero entries went below -10%, which is notable.
+
+
+next 1 year
+
+53.1% hit at least 10% gain within 1 year (up from 46.9% in 6 months)
+64.7% hit at least 5% gain
+90.8% had positive max returns
+Only 34 entries (9.2%) had negative returns, and all were mild (-0.2% to -4.6%, max downside just -4.6%)
+Average return improved to 17.6% (vs 13.5% over 6 months)
+
+
+2. support strategy
+
+3.shape strategy
+
+4.stock sentiment strategy
+
+5. stock finance related data
+
+For fundamental data (market cap, revenue, financials), you'd need to use separate sources:
+
+| Source | Data Available | Free? |
+|--------|---------------|-------|
+| **NSE India website** (nseindia.com) | Market cap, P/E, sector, 52w high/low | Yes (scraping) |
+| **BSE India API** (bseindia.com) | Market cap, financials | Yes |
+| **Screener.in** | Revenue, profit, ratios, financial history | Free tier |
+| **MoneyControl** | Full financials | Free (scraping) |
+| **Yahoo Finance API** | Market cap, revenue, P/E (`.NS` suffix) | Free |
+| **Alpha Vantage** | Fundamentals, income statement | Free tier (limited) |
+| **Financial Modeling Prep** | Full financials API | Free tier |
+
+Want me to integrate any of these (e.g., Yahoo Finance or Screener.in) into your project to pull fundamental data alongside the technical analysis?
+
+
+6. adding latest instrumentaion tokens
+
+I copied the html content from screener for stocks with marketcapitalization more than 5000 crore manually and extracted the symbols from html
+which had the content like /company and symbol name, i checked in databse if instrumentiaon tokens are present for them in database and in the c# instrumentiaon LIFESTYLE
+if there was something not added, i updated the c# instrumention tokens list
+
+i can take latest data for these symbols I added and run the 2b or 2c command
+
+7. Push the clean code in code repo
+
+next steps
+
+I also need to explore the 4 weeks green candle strategy, not just limit to 6 months < 10% and 1 year not more than 20%
+I can treate each 4 weeks match separately with different probalities
+
